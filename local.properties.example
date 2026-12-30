@@ -1,0 +1,9 @@
+# Copy this file to local.properties and fill in your Telegram API credentials
+# obtained from https://my.telegram.org/apps.
+# NEVER commit local.properties or real credentials to version control.
+
+sdk.dir=/opt/android-sdk
+
+# Telegram API credentials (leave blank for builds that only use Settings or CI env vars)
+TELEGRAM_API_ID=0
+TELEGRAM_API_HASH=

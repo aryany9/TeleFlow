@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application>
+        <!--
+            Uses foregroundServiceType="specialUse" rather than misusing dataSync or remoteMessaging.
+            No BOOT_COMPLETED auto-restart is registered in V1; monitoring only starts on explicit user action.
+        -->
+        <service
+            android:name=".MonitoringForegroundService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="User-initiated continuous local monitoring of subscribed Telegram channels to evaluate user-authored local automation scripts and deliver local alert notifications." />
+        </service>
+    </application>
+</manifest>

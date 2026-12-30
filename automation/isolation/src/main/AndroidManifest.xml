@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!--
+            Dedicated OS-isolated execution boundary for untrusted user Python scripts.
+            android:isolatedProcess="true" ensures Android runs this service under a unique
+            isolated UID (99000-99999) with NO permissions, NO network access, and NO access
+            to the host app's private data directories (including TDLib session & Keystore keys).
+        -->
+        <service
+            android:name=".IsolatedPythonService"
+            android:enabled="true"
+            android:exported="false"
+            android:isolatedProcess="true" />
+    </application>
+</manifest>
